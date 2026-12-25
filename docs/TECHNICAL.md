@@ -91,6 +91,7 @@ The emulator and the future device share the same key model. In Local Codex mode
 ## Verify it yourself
 
 ```sh
+make check             # Layering test, build, then every test
 npm test               # Fixture tests; stop the event bridge first
 npm run prove:hooks    # Isolated Codex + mock model; no account; stop bridge first
 npm run prove:observer # Shared-runtime experiment; isolated data and local mock model
