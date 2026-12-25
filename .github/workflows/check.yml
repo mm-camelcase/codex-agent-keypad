@@ -21,4 +21,9 @@ jobs:
         with:
           node-version-file: .tool-versions
           package-manager-cache: false
+      # On a hosted runner /usr/bin/python3 is a shim that writes a small cache
+      # file the first time it runs. Three tests run it inside a sandbox that
+      # blocks that write. Run it once here, with the same environment the
+      # tests use, so the cache already exists.
+      - run: env -i PATH=/usr/bin:/bin /usr/bin/python3 -I -B -c pass
       - run: make check
