@@ -1,15 +1,30 @@
-# Codex Agent Keypad
+<h1 align="center">Codex Agent Keypad</h1>
 
-A prototype of nine keys for keeping track of your coding agents: see which one needs you, and get to it in as few as three presses. The physical keypad is not connected yet, so it runs as an emulator in your browser. You don't need any hardware to try it.
+<p align="center">
+  <strong>Nine keys for keeping track of your coding agents.</strong><br>
+  See which one needs you, and get to it in as few as three presses.
+</p>
 
-| | |
-| --- | --- |
-| **Status** | Prototype. The browser emulator works. The physical keypad is not connected. See [Limits](#limits). |
-| **Stack** | Node.js 24 and TypeScript, zero runtime dependencies, Python hooks, the macOS sandbox (`sandbox-exec`), read-only SQLite |
-| **Run it** | `npm install`, then `npm start` |
-| **Check it** | `make check`, on macOS [![check](https://github.com/mm-camelcase/codex-agent-keypad/actions/workflows/check.yml/badge.svg)](https://github.com/mm-camelcase/codex-agent-keypad/actions/workflows/check.yml) |
-| **For agents** | [`AGENTS.md`](AGENTS.md) |
-| **Licence** | [MIT](LICENSE) |
+<p align="center">
+  <a href="https://github.com/mm-camelcase/codex-agent-keypad/actions/workflows/check.yml"><img alt="check" src="https://github.com/mm-camelcase/codex-agent-keypad/actions/workflows/check.yml/badge.svg"></a>
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="#run-it">Run it</a> ·
+  <a href="#why-it-exists">Why it exists</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#safety">Safety</a> ·
+  <a href="#the-codex-plugin">The Codex plugin</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="AGENTS.md">For agents</a>
+</p>
+
+**Status:** prototype. The browser emulator works, and you don't need any hardware to try it. The physical keypad is not connected yet. See [Limits](#limits).
+
+**Stack:** Node.js 24 and TypeScript, zero runtime dependencies, Python hooks, the macOS sandbox (`sandbox-exec`), read-only SQLite.
 
 <p align="center">
   <img src="docs/hero/keypad.webp" width="100%" alt="Animated 3D render of a nine-key keypad. A key pulsing amber is pressed, the keys flip to show Codex projects, then tasks, and one task moves from Needs you to Working to Done.">
