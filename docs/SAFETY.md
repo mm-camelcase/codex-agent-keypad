@@ -36,6 +36,8 @@ Real-data access is off in the default server. `npm run start:local` explicitly 
 
 The suite now has **35 tests**. Fixture cleanup applies only to the unique temporary directories created by each test. The deliberate destructive probes run only against those fixtures—not the real database.
 
+Seven layering tests were added after this validation, so `npm test` now runs 42 tests. The new tests only read source files.
+
 A subsequent real-data read used the same protected launcher and returned 670 tasks. No destructive probe was directed at real data. Whole-database hashes during desktop activity would not establish causation, because Codex itself can legitimately write concurrently; source-preservation assertions therefore use controlled fixtures.
 
 ## Scope

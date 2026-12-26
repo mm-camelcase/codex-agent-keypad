@@ -131,7 +131,9 @@ Open [localhost:3000](http://localhost:3000) and press **Codex → Infrastructur
 
 The demo uses made-up tasks. On a Mac it can also read your own saved Codex tasks; the [technical guide](docs/TECHNICAL.md#four-ways-to-run-it) covers that.
 
-`npm test` runs 35 tests. They need macOS, because several use `sandbox-exec`. Stop any running event bridge first.
+`npm test` runs 42 tests. They need macOS, because several use `sandbox-exec`. Stop any running event bridge first.
+
+`make check` runs everything: the layering test, the build and `npm test`.
 
 <br>
 

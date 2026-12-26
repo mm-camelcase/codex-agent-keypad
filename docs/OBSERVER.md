@@ -83,7 +83,7 @@ The launcher itself is a minimal unsandboxed supervisor; the process parsing inp
 
 ## Evidence
 
-`npm test`: **35 tests** (macOS only), using synthetic fixtures. Tests cover metadata preservation, nine observer mutation/network attempts, private socket boundaries, sensitive-field stripping, malformed/oversized payloads, neutral failure, the unmodified production launcher, duplicates, stale/out-of-order observations, aggregate labels, metadata refresh, and HTTP delivery boundaries.
+`npm test`: **42 tests** (macOS only), using synthetic fixtures. Tests cover metadata preservation, nine observer mutation/network attempts, private socket boundaries, sensitive-field stripping, malformed/oversized payloads, neutral failure, the unmodified production launcher, duplicates, stale/out-of-order observations, aggregate labels, metadata refresh, and HTTP delivery boundaries.
 
 `npm run prove:hooks`: the installed desktop engine **codex-cli 0.153.4** discovers the packaged hooks and delivers all five during a disposable task: UserPromptSubmit, PreToolUse, PermissionRequest, PostToolUse, Stop. Task IDs match the runtime. A local mock model produces a fixed harmless `printf` tool call and a final response; the harness answers only that fixture's approval. No account or paid model is used.
 
