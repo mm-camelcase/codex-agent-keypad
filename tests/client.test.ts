@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { CodexClient } from '../packages/codex-client/client.ts';
 import { runReadOnlyWorker } from '../packages/codex-client/sandbox.ts';
 import { openReadOnlyDatabase } from '../packages/codex-client/metadata-reader.mjs';
+import { needsMacOS } from './needs-macos.ts';
 function fixture(wal = false) {
   const directory = mkdtempSync(join(tmpdir(), 'keypad-reader-test-'));
   const path = join(directory, 'state_5.sqlite');
@@ -27,7 +28,7 @@ function fingerprint(directory) {
     return [name, { hash: createHash('sha256').update(readFileSync(path)).digest('hex'), bytes: stat.size, modified: stat.mtimeMs, mode: stat.mode }];
   }));
 }
-test('protected reader gets committed WAL metadata and leaves database, sidecars and transcripts byte-identical', async () => {
+test('protected reader gets committed WAL metadata and leaves database, sidecars and transcripts byte-identical', needsMacOS, async () => {
   const f = fixture(true); const client = new CodexClient({ databasePath: f.path });
   try {
     const before = fingerprint(f.directory);
@@ -43,7 +44,7 @@ test('protected reader gets committed WAL metadata and leaves database, sidecars
     assert.deepEqual(fingerprint(f.directory), afterWriter);
   } finally { client.close(); f.close(); }
 });
-test('OS boundary blocks overwrite, delete, rename, truncate, chmod, directory creation, SQL writes and sidecar creation', async () => {
+test('OS boundary blocks overwrite, delete, rename, truncate, chmod, directory creation, SQL writes and sidecar creation', needsMacOS, async () => {
   const f = fixture(true);
   try {
     const before = fingerprint(f.directory);
@@ -63,7 +64,7 @@ test('SQLite layer independently rejects mutation, ATTACH, and writable-schema c
     assert.deepEqual(fingerprint(f.directory), before);
   } finally { f.close(); }
 });
-test('missing, symlinked, malformed and unsupported databases fail without creation or repair', async () => {
+test('missing, symlinked, malformed and unsupported databases fail without creation or repair', needsMacOS, async () => {
   const f = fixture();
   try {
     writeFileSync(join(f.directory, 'broken.sqlite'), 'not a database');
@@ -78,7 +79,7 @@ test('missing, symlinked, malformed and unsupported databases fail without creat
     assert.equal(readFileSync(join(f.directory, 'broken.sqlite'), 'utf8'), 'not a database');
   } finally { f.close(); }
 });
-test('reader timeout fails closed and inherited NODE_OPTIONS are not executed', async () => {
+test('reader timeout fails closed and inherited NODE_OPTIONS are not executed', needsMacOS, async () => {
   const f = fixture();
   const previous = process.env.NODE_OPTIONS;
   try {
@@ -91,7 +92,7 @@ test('reader timeout fails closed and inherited NODE_OPTIONS are not executed', 
   } finally { if (previous === undefined) delete process.env.NODE_OPTIONS; else process.env.NODE_OPTIONS = previous; f.close(); }
 });
 
-test('uncommitted changes are excluded and reading cannot change a stale rollout pointer', async () => {
+test('uncommitted changes are excluded and reading cannot change a stale rollout pointer', needsMacOS, async () => {
   const f = fixture(true), client = new CodexClient({ databasePath: f.path });
   try {
     await client.connect();
@@ -101,7 +102,7 @@ test('uncommitted changes are excluded and reading cannot change a stale rollout
     assert.equal(f.db.prepare("SELECT rollout_path FROM threads WHERE id = 'task-a'").get().rollout_path, '/fixture/stale-path');
   } finally { client.close(); f.close(); }
 });
-test('WAL database needing sidecar creation fails without creating those files', async () => {
+test('WAL database needing sidecar creation fails without creating those files', needsMacOS, async () => {
   const directory = mkdtempSync(join(tmpdir(), 'keypad-no-sidecars-'));
   const path = join(directory, 'state_5.sqlite');
   const db = new DatabaseSync(path);
@@ -114,7 +115,7 @@ test('WAL database needing sidecar creation fails without creating those files',
   } finally { client.close(); rmSync(directory, { recursive: true, force: true }); }
 });
 
-test('project discovery follows committed additions, renames, order and removals without writing the source', async () => {
+test('project discovery follows committed additions, renames, order and removals without writing the source', needsMacOS, async () => {
   const f = fixture(true), client = new CodexClient({ databasePath: f.path });
   try {
     f.db.exec(`CREATE TABLE projects(id TEXT PRIMARY KEY, name TEXT, position INTEGER);
@@ -149,7 +150,7 @@ test('project discovery follows committed additions, renames, order and removals
   } finally { client.close(); f.close(); }
 });
 
-test('missing or invalid project schemas fall back to task folders without stale catalogs or repairs', async () => {
+test('missing or invalid project schemas fall back to task folders without stale catalogs or repairs', needsMacOS, async () => {
   const f = fixture(), client = new CodexClient({ databasePath: f.path });
   try {
     await client.connect();

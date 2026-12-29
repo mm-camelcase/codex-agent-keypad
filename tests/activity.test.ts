@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { ActivityStore, startActivityReceiver, validateObservation, OBSERVATION_TTL } from '../packages/activity/receiver.ts';
 import { aggregate } from '../packages/domain/model.js';
+import { needsMacOS } from './needs-macos.ts';
 
 const event = (overrides = {}) => ({ version: 1, sessionId: 'task-a', turnId: 'turn-a', event: 'PreToolUse', observedAt: Date.now(), eventId: 'event-a', ...overrides });
 const projects = [{ id: 'project', threads: [{ id: 'task-a', state: 'unknown' }, { id: 'task-b', state: 'unknown' }] }];
@@ -47,7 +48,7 @@ test('observations are bounded, deduplicated, expire, and never imply completion
   for (const invalid of [null, [], event({ prompt: 'secret' }), event({ sessionId: '../../elsewhere' }), event({ event: 'DELETE' }), event({ observedAt: now - OBSERVATION_TTL - 1 }), event({ observedAt: now + 2001 }), event({ sessionId: 123 })]) assert.equal(validateObservation(invalid, now), null);
 });
 
-test('sandboxed hook strips private input and sends through the private receiver; malformed and oversized payloads are ignored', async () => {
+test('sandboxed hook strips private input and sends through the private receiver; malformed and oversized payloads are ignored', needsMacOS, async () => {
   const dir = await directory(), received: any[] = [];
   const receiver = await startActivityReceiver(e => received.push(e), dir);
   try {
@@ -67,7 +68,7 @@ test('sandboxed hook strips private input and sends through the private receiver
   } finally { await receiver.close(); await rm(dir, { recursive: true, force: true }); }
 });
 
-test('observer policy blocks fixture mutations and any other local socket or TCP connection', async () => {
+test('observer policy blocks fixture mutations and any other local socket or TCP connection', needsMacOS, async () => {
   const dir = await directory(), otherDir = await directory();
   const receiver = await startActivityReceiver(() => {}, dir);
   const other = await startActivityReceiver(() => assert.fail('Unexpected connection'), otherDir);
@@ -84,7 +85,7 @@ test('observer policy blocks fixture mutations and any other local socket or TCP
   } finally { await receiver.close(); await other.close(); await rm(dir, { recursive: true, force: true }); await rm(otherDir, { recursive: true, force: true }); }
 });
 
-test('unsafe destinations fail without replacement; missing receiver does not block the hook', async () => {
+test('unsafe destinations fail without replacement; missing receiver does not block the hook', needsMacOS, async () => {
   const dir = await directory();
   try {
     const path = join(dir, 'events.sock');
@@ -99,7 +100,7 @@ test('unsafe destinations fail without replacement; missing receiver does not bl
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
-test('unmodified production launcher delivers safely and stays neutral when nested sandboxing is unavailable', async () => {
+test('unmodified production launcher delivers safely and stays neutral when nested sandboxing is unavailable', needsMacOS, async () => {
   const received: any[] = [];
   const receiver = await startActivityReceiver(e => received.push(e));
   const launcher = resolve('plugins/codex-keypad-observer/scripts/observe.py');

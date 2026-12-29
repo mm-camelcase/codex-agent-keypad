@@ -42,7 +42,7 @@ It does not repeat the evidence. [SAFETY.md](SAFETY.md) records how the metadata
 
 ## Known gaps
 
-- The protections need macOS. The reader, the status worker and the observer refuse to run elsewhere. The tests that prove the sandbox need `sandbox-exec`, so `make check` passes only on a Mac.
+- The protections need macOS. The reader, the status worker and the observer refuse to run elsewhere. The tests that prove the sandbox need `sandbox-exec`, so they run only on a Mac.
 - The bridge does not authenticate callers. The header checks stop web pages. They do not stop another program or user on the same machine from reading the snapshot while a local mode is running.
 - Codex does not enforce read-only access on the desktop IPC socket. That rests on the worker's fixed list of requests. The protocol is undocumented and may change. See [DESKTOP-IPC.md](DESKTOP-IPC.md).
 - The status worker's profile denies file writes but does not limit network access.

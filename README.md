@@ -153,7 +153,7 @@ This is a prototype. What is real today:
 | **Not yet** | The physical keypad. Logitech hardware is untested and the adapter is a placeholder.<br>Other apps. The Claude, VS Code, Terminal, GitHub, and AWS keys are placeholders. |
 
 - **The demo uses made-up tasks.** Reading your own saved Codex tasks is a separate run mode.
-- **macOS only beyond the demo.** Reading saved tasks, the plugin and the tests all need macOS.
+- **macOS only beyond the demo.** Reading saved tasks, the plugin and some of the tests need macOS.
 - **Read-only over desktop IPC is a rule in the worker, not in the socket.** The socket also accepts control messages.
 - **Independent portfolio experiment.** Not affiliated with OpenAI or Logitech.
 
@@ -165,7 +165,7 @@ The [technical guide](docs/TECHNICAL.md#whats-proven-and-what-isnt) has the full
 make check
 ```
 
-`make check` runs everything: the layering test, the build and `npm test`. `npm test` runs 42 tests. They need macOS, because several use `sandbox-exec`. Stop any running event bridge first.
+`make check` runs everything: the layering test, the build and `npm test`. `npm test` runs 42 tests. Off macOS, 12 of them are skipped, because they use `sandbox-exec`. Stop any running event bridge first.
 
 Coding agents: read [`AGENTS.md`](AGENTS.md) first. It has the commands, the layering rules and the safety rules for this repo.
 

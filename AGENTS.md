@@ -9,7 +9,7 @@ This is the canonical instruction file for coding agents. `CLAUDE.md` imports it
 Node.js 24.16+ (`.tool-versions`), ESM, native TypeScript stripping: run `.ts` files directly with `node`. No build step for the server, no runtime dependencies. Tests: `node --test` (built-in runner).
 
 ```sh
-make check              # Everything: layering, build, tests. The tests need macOS
+make check              # Everything: layering, build, tests. Some tests need macOS
 make layering           # Layering test only. Runs on any OS
 node --test tests/model.test.js  # One test file
 npm start               # Demo server on localhost:3000, fictional data only
