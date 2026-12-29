@@ -1,5 +1,5 @@
 # One check command for people, agents and CI.
-# Needs Node.js 24.16 or newer. The tests need macOS (sandbox-exec).
+# Needs Node.js 24.16 or newer. Some tests need macOS (sandbox-exec).
 # There are no packages to install.
 
 .PHONY: check layering build test
